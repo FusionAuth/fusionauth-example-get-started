@@ -78,6 +78,7 @@ export class FusionAuthSDK {
       payload = (await jose.jwtVerify(accessToken, this.JWKS, {
         issuer: this.configuration.oauthIssuer,
         audience: this.configuration.applicationId,
+        algorithms: ['RS256'],
       })).payload;
     } catch (e) {
       payload = await this.handleJWTException(req, res, e);
